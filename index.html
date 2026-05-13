@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRAPE — Modern Clothing Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Mobile Overlay -->
+<div class="overlay" id="overlay"></div>
+
+<!-- TOP ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+  <span>✦ FREE SHIPPING on orders above $49 &nbsp;&nbsp;&nbsp; ✦ Easy 30-day returns &nbsp;&nbsp;&nbsp; ✦ New arrivals every Friday</span>
+</div>
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <a href="#" class="logo">DRAPE<span>.</span></a>
+
+    <nav class="top-nav">
+      <a href="#">New In</a>
+      <a href="#">Collections</a>
+      <a href="#">Sale</a>
+      <a href="#">About</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Search">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Wishlist">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="badge" id="wishlistBadge">0</span>
+      </button>
+      <button class="icon-btn cart-btn" id="cartToggle" aria-label="Cart">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-bar" id="searchBar">
+    <div class="search-inner">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Search for clothes, styles, brands…" id="searchInput">
+      <button class="close-search" id="closeSearch">✕</button>
+    </div>
+    <div class="search-suggestions">
+      <span>Trending:</span>
+      <a href="#" onclick="filterCategory('trending-fashion')">Summer Dresses</a>
+      <a href="#" onclick="filterCategory('hoodies')">Oversized Hoodies</a>
+      <a href="#" onclick="filterCategory('formal')">Formal Blazers</a>
+      <a href="#" onclick="filterCategory('traditional')">Ethnic Sets</a>
+    </div>
+  </div>
+</header>
+
+<!-- LAYOUT WRAPPER -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <button class="sidebar-close" id="sidebarClose">✕</button>
+
+    <div class="sidebar-section">
+      <p class="sidebar-label">Categories</p>
+      <ul class="category-list">
+        <li><a href="#" class="cat-link active" data-cat="all" onclick="filterCategory('all',this)">
+          <span class="cat-icon">◈</span> All Products <span class="cat-count">120</span>
+        </a></li>
+        <li><a href="#" class="cat-link" data-cat="regular" onclick="filterCategory('regular',this)">
+          <span class="cat-icon">◇</span> Regular Wear <span class="cat-count">28</span>
+        </a></li>
+        <li><a href="#" class="cat-link" data-cat="traditional" onclick="filterCategory('traditional',this)">
+          <span class="cat-icon">◈</span> Traditional Wear <span class="cat-count">19</span>
+        </a></li>
+        <li><a href="#" class="cat-link" data-cat="nightwear" onclick="filterCategory('nightwear',this)">
+          <span class="cat-icon">◇</span> Night Wear <span class="cat-count">14</span>
+        </a></li>
+        <li><a href="#" class="cat-link" data-cat="formal" onclick="filterCategory('formal',this)">
+          <span class="cat-icon">◈</span> Formal Wear <span class="cat-count">22</span>
+        </a></li>
+        <li><a href="#" class="cat-link" data-cat="trending" onclick="filterCategory('trending',this)">
+          <span class="cat-icon">◇</span> Trending Fashion <span class="cat-count">31</span>
+        </a></li>
+        <li><a href="#" class="cat-link" data-cat="hoodies" onclick="filterCategory('hoodies',this)">
+          <span class="cat-icon">◈</span> Hoodies & Sweatshirts <span class="cat-count">16</span>
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-label">Age Group</p>
+      <ul class="filter-list">
+        <li><label class="check-label"><input type="checkbox" checked> All Ages</label></li>
+        <li><label class="check-label"><input type="checkbox"> Kids (5–12 yrs)</label></li>
+        <li><label class="check-label"><input type="checkbox"> Teens (13–18 yrs)</label></li>
+        <li><label class="check-label"><input type="checkbox"> Adults (19–40 yrs)</label></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-label">Gender</p>
+      <ul class="filter-list">
+        <li><label class="check-label"><input type="checkbox" checked> All</label></li>
+        <li><label class="check-label"><input type="checkbox"> Men</label></li>
+        <li><label class="check-label"><input type="checkbox"> Women</label></li>
+        <li><label class="check-label"><input type="checkbox"> Unisex</label></li>
+        <li><label class="check-label"><input type="checkbox"> Kids</label></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-label">Price Range</p>
+      <div class="price-range">
+        <input type="range" min="0" max="300" value="150" id="priceRange" oninput="updatePrice(this.value)">
+        <div class="price-labels">
+          <span>$0</span>
+          <span id="priceVal">$150</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-label">Size</p>
+      <div class="size-grid">
+        <button class="size-btn active">XS</button>
+        <button class="size-btn">S</button>
+        <button class="size-btn">M</button>
+        <button class="size-btn">L</button>
+        <button class="size-btn">XL</button>
+        <button class="size-btn">XXL</button>
+        <button class="size-btn">Kids S</button>
+        <button class="size-btn">Kids M</button>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-label">Color</p>
+      <div class="color-swatches">
+        <button class="swatch active" style="background:#1a1a1a" title="Black"></button>
+        <button class="swatch" style="background:#f5f0eb" title="Cream"></button>
+        <button class="swatch" style="background:#c0392b" title="Red"></button>
+        <button class="swatch" style="background:#2471a3" title="Blue"></button>
+        <button class="swatch" style="background:#27ae60" title="Green"></button>
+        <button class="swatch" style="background:#d4ac0d" title="Gold"></button>
+        <button class="swatch" style="background:#e8c4a2" title="Beige"></button>
+        <button class="swatch" style="background:#8e44ad" title="Purple"></button>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-label">Rating</p>
+      <ul class="filter-list">
+        <li><label class="check-label"><input type="checkbox"> ★★★★★ (5)</label></li>
+        <li><label class="check-label"><input type="checkbox"> ★★★★☆ (4+)</label></li>
+        <li><label class="check-label"><input type="checkbox"> ★★★☆☆ (3+)</label></li>
+      </ul>
+    </div>
+
+    <button class="clear-filters">Clear All Filters</button>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- HERO BANNER -->
+    <section class="hero" id="hero">
+      <div class="hero-slides">
+        <div class="hero-slide active" style="background: linear-gradient(135deg, #f9f4ef 0%, #ede4d8 100%);">
+          <div class="hero-text">
+            <p class="hero-tag">New Season — Summer 2025</p>
+            <h1>Dress for<br><em>Every Moment</em></h1>
+            <p class="hero-sub">From playground adventures to boardroom presence — style that grows with you.</p>
+            <div class="hero-btns">
+              <button class="btn-primary" onclick="filterCategory('all')">Shop All</button>
+              <button class="btn-outline" onclick="filterCategory('trending')">See Trending →</button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-badge">
+              <span class="badge-big">NEW</span>
+              <span>200+ Styles</span>
+            </div>
+            <div class="floating-tag tag1">Traditional ✦</div>
+            <div class="floating-tag tag2">Kids Friendly</div>
+            <div class="floating-tag tag3">Eco Fabric</div>
+            <div class="hero-circle"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Category Pills -->
+      <div class="quick-cats">
+        <button class="quick-cat" onclick="filterCategory('regular')">Regular</button>
+        <button class="quick-cat" onclick="filterCategory('traditional')">Traditional</button>
+        <button class="quick-cat" onclick="filterCategory('formal')">Formal</button>
+        <button class="quick-cat" onclick="filterCategory('hoodies')">Hoodies</button>
+        <button class="quick-cat" onclick="filterCategory('nightwear')">Nightwear</button>
+        <button class="quick-cat" onclick="filterCategory('trending')">Trending</button>
+      </div>
+    </section>
+
+    <!-- FEATURE STRIPS -->
+    <div class="feature-strip">
+      <div class="feature"><span>🚚</span><div><strong>Free Delivery</strong><small>Orders over $49</small></div></div>
+      <div class="feature"><span>↩</span><div><strong>30-Day Returns</strong><small>No questions asked</small></div></div>
+      <div class="feature"><span>🔒</span><div><strong>Secure Payment</strong><small>256-bit encryption</small></div></div>
+      <div class="feature"><span>🌿</span><div><strong>Eco Fabrics</strong><small>Sustainably sourced</small></div></div>
+    </div>
+
+    <!-- PRODUCTS SECTION -->
+    <section class="products-section">
+      <div class="products-header">
+        <div>
+          <h2 id="sectionTitle">All Products</h2>
+          <p id="productCount" class="product-count">Showing 12 items</p>
+        </div>
+        <div class="sort-controls">
+          <label>Sort by</label>
+          <select id="sortSelect" onchange="sortProducts()">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="newest">Newest First</option>
+            <option value="rating">Top Rated</option>
+          </select>
+          <div class="view-toggle">
+            <button class="view-btn active" id="gridView" onclick="setView('grid')">⊞</button>
+            <button class="view-btn" id="listView" onclick="setView('list')">☰</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- Products injected by JS -->
+      </div>
+
+      <div class="load-more-wrap">
+        <button class="load-more" onclick="loadMore()">Load More Products</button>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+      <div class="newsletter-inner">
+        <div>
+          <h3>Stay In Style</h3>
+          <p>Get early access to new arrivals, exclusive deals, and style inspiration.</p>
+        </div>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Your email address">
+          <button>Subscribe</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <p>Your cart is empty</p>
+      <span>Add some items to get started</span>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">$0.00</span>
+    </div>
+    <button class="btn-primary full-width">Proceed to Checkout</button>
+    <button class="btn-outline full-width" onclick="toggleCart()">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+  <div class="product-modal" id="productModal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">DRAPE<span>.</span></div>
+      <p>Clothing for every age, every occasion, every story. Designed with care, delivered with love.</p>
+      <div class="social-links">
+        <a href="#">Instagram</a>
+        <a href="#">Pinterest</a>
+        <a href="#">TikTok</a>
+        <a href="#">Facebook</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#">New Arrivals</a>
+      <a href="#">Regular Wear</a>
+      <a href="#">Traditional Wear</a>
+      <a href="#">Formal Wear</a>
+      <a href="#">Night Wear</a>
+      <a href="#">Trending Fashion</a>
+      <a href="#">Hoodies & Sweatshirts</a>
+      <a href="#">Sale</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Size Guide</a>
+      <a href="#">Shipping Info</a>
+      <a href="#">Returns & Exchanges</a>
+      <a href="#">Track Your Order</a>
+      <a href="#">Gift Cards</a>
+      <a href="#">FAQs</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About DRAPE</a>
+      <a href="#">Sustainability</a>
+      <a href="#">Careers</a>
+      <a href="#">Blog</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 DRAPE. All rights reserved.</p>
+    <div class="payment-icons">
+      <span>VISA</span><span>MC</span><span>PayPal</span><span>Apple Pay</span><span>Google Pay</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
